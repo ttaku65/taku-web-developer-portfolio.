@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1c1917" />
+  <title>Casa Bellavita — Italian Dining</title>
+  <meta name="description" content="An intimate Italian dining experience. Reserve your table at Casa Bellavita." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- GSAP + ScrollTrigger. The entrance itself is autoplayed on load; ScrollTrigger is ready for future section effects. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <style>
+    :root {
+      --burgundy: #4A151B;
+      --cream: #F7F3EB;
+      --charcoal: #1C1917;
+      --gold: #C5A059;
+      --muted: #8c8175;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Inter", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--charcoal); }
+    body { margin: 0; color: var(--charcoal); background: var(--cream); font-family: var(--sans); }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+
+    /* INTRO / WALK-IN STAGE */
+    .intro-stage {
+      position: relative; height: 100svh; min-height: 620px; overflow: hidden;
+      background: #171311; color: var(--cream); isolation: isolate;
+    }
+    .scene { position: absolute; inset: 0; transform-style: preserve-3d; perspective: 1200px; }
+    .interior {
+      position: absolute; inset: -4%; z-index: 0;
+      /* REPLACE: assets/interior-dining.jpg with your high-resolution interior image. */
+      background: url("casa-bellavita-entrance.png") center 48% / cover no-repeat;
+      transform: scale(1.12);
+      filter: saturate(.82) brightness(.78);
+    }
+    .interior::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,12,10,.42), rgba(20,12,10,.05) 55%, rgba(20,12,10,.24)); }
+
+    /* The doorway-shaped aperture starts small and expands to reveal the interior. */
+    .doorway-reveal {
+      position: absolute; z-index: 2; inset: 0;
+      clip-path: polygon(39% 20%, 61% 20%, 65% 100%, 35% 100%);
+      transform: scale(1.04); transform-origin: 50% 70%;
+      overflow: hidden;
+    }
+    .doorway-reveal .interior-copy {
+      position: absolute; inset: 0;
+      /* Keep this URL in sync with .interior, or replace both with your own interior image. */
+      background: url("casa-bellavita-entrance.png") center 43% / 205% auto no-repeat;
+      filter: saturate(.9) brightness(.92);
+      transform: scale(1.12);
+    }
+    .doorway-reveal::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,12,10,.12), rgba(20,12,10,.05) 45%, rgba(20,12,10,.28)); }
+
+    .exterior {
+      position: absolute; z-index: 1; inset: 0;
+      /* REPLACE: assets/exterior-storefront.jpg with a dusk storefront image. Ideally frame the open doors centrally. */
+      background: url("casa-bellavita-entrance.png") center / cover no-repeat;
+      transform-origin: 50% 58%;
+      filter: brightness(.58) saturate(.72);
+    }
+    .exterior::before {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(12,9,8,.50), rgba(12,9,8,.12) 48%, rgba(12,9,8,.45)),
+                  linear-gradient(0deg, rgba(12,9,8,.48), transparent 42%, rgba(12,9,8,.28));
+    }
+    /* A subtle architectural frame helps sell the open doorway while the interior aperture expands. */
+    .door-frame {
+      display: none; /* The photographic entrance already contains the real open doorway. */
+      position: absolute; z-index: 4; left: 50%; top: 19%; width: min(32vw, 430px); height: 84%;
+      transform: translateX(-50%); border: 7px solid rgba(31,20,16,.88); border-bottom: 0;
+      border-radius: 48% 48% 0 0 / 9% 9% 0 0; box-shadow: 0 0 0 2px rgba(197,160,89,.3), 0 0 55px rgba(0,0,0,.4);
+      pointer-events: none;
+    }
+    .door-leaf {
+      display: none; /* Keep the photographed wooden doors unobstructed. */
+      position: absolute; z-index: 5; top: 20%; bottom: 0; width: min(15vw, 205px);
+      border: 1px solid rgba(197,160,89,.45); background: linear-gradient(90deg, rgba(35,19,15,.92), rgba(76,43,29,.82));
+      box-shadow: inset 0 0 0 7px rgba(10,8,7,.28), inset 0 0 0 9px rgba(197,160,89,.12);
+      opacity: .9; pointer-events: none;
+    }
+    .door-leaf.left { left: calc(50% - min(16vw, 215px)); transform-origin: left center; }
+    .door-leaf.right { right: calc(50% - min(16vw, 215px)); transform-origin: right center; }
+    .door-leaf::after { content: ""; position: absolute; top: 48%; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+    .door-leaf.left::after { right: 15px; } .door-leaf.right::after { left: 15px; }
+
+    .vignette {
+      position: absolute; z-index: 6; inset: -2%; pointer-events: none;
+      background: radial-gradient(ellipse at center, transparent 22%, rgba(0,0,0,.28) 58%, rgba(0,0,0,.82) 100%);
+      opacity: 1;
+    }
+    .intro-grain { position: absolute; z-index: 7; inset: 0; opacity: .08; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E"); }
+    .intro-kicker {
+      position: absolute; z-index: 8; left: 50%; top: 10%; transform: translateX(-50%);
+      color: rgba(247,243,235,.78); font-size: 10px; letter-spacing: .34em; text-transform: uppercase; white-space: nowrap;
+    }
+    .intro-hint {
+      position: absolute; z-index: 8; left: 50%; bottom: 8%; transform: translateX(-50%);
+      color: rgba(247,243,235,.72); font-size: 9px; letter-spacing: .26em; text-transform: uppercase;
+      display: flex; align-items: center; gap: 12px; white-space: nowrap;
+    }
+    .intro-hint::before, .intro-hint::after { content: ""; width: 28px; height: 1px; background: var(--gold); }
+
+    /* HERO CONTENT appears once the camera settles inside. */
+    .site-header {
+      position: absolute; z-index: 12; top: 0; left: 0; right: 0; padding: 28px clamp(22px, 5vw, 76px);
+      display: flex; justify-content: space-between; align-items: center; opacity: 0;
+    }
+    .brand { font-family: var(--serif); font-size: 27px; letter-spacing: .04em; color: var(--cream); }
+    .brand small { display: block; margin-top: -3px; color: var(--gold); font: 8px var(--sans); letter-spacing: .34em; text-transform: uppercase; }
+    .nav { display: flex; gap: clamp(18px, 3vw, 42px); align-items: center; }
+    .nav a { color: rgba(247,243,235,.86); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; transition: color .25s; }
+    .nav a:hover { color: var(--gold); }
+    .nav .nav-reserve { border: 1px solid rgba(197,160,89,.8); padding: 13px 18px; color: var(--cream); }
+    .hero-copy {
+      position: absolute; z-index: 10; left: clamp(24px, 11vw, 170px); top: 50%; transform: translateY(-38%);
+      max-width: 650px; opacity: 0;
+    }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .3em; font-size: 9px; font-weight: 600; }
+    .hero-copy h1 { margin: 22px 0 18px; font: 400 clamp(58px, 8.5vw, 116px)/.82 var(--serif); letter-spacing: -.045em; color: var(--cream); }
+    .hero-copy h1 em { color: #d7bd8e; font-weight: 400; }
+    .hero-copy p { max-width: 350px; color: rgba(247,243,235,.78); font: 13px/1.9 var(--sans); }
+    .primary-cta {
+      display: inline-flex; align-items: center; gap: 22px; margin-top: 24px; padding: 17px 22px;
+      background: var(--gold); color: var(--charcoal); font-size: 9px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase;
+      border: 1px solid var(--gold); transition: background .25s, color .25s, transform .25s;
+    }
+    .primary-cta:hover { background: transparent; color: var(--cream); transform: translateY(-2px); }
+    .primary-cta span { font-size: 17px; line-height: 8px; }
+    .hero-bottom { position: absolute; z-index: 10; left: clamp(24px, 5vw, 76px); right: clamp(24px, 5vw, 76px); bottom: 32px; display: flex; justify-content: space-between; align-items: end; opacity: 0; }
+    .hero-bottom p { margin: 0; color: rgba(247,243,235,.62); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
+    .scroll-mark { display: flex; align-items: center; gap: 12px; color: rgba(247,243,235,.7); font-size: 8px; letter-spacing: .2em; text-transform: uppercase; }
+    .scroll-mark i { width: 42px; height: 1px; background: var(--gold); display: inline-block; }
+
+    /* CONTENT SECTIONS */
+    .section { padding: clamp(80px, 11vw, 150px) clamp(24px, 9vw, 140px); }
+    .section-kicker { color: #947442; text-transform: uppercase; letter-spacing: .28em; font-size: 9px; font-weight: 700; }
+    .section-title { margin: 17px 0 26px; font: 400 clamp(44px, 6vw, 78px)/.92 var(--serif); letter-spacing: -.035em; }
+    .menu-section { background: var(--cream); }
+    .menu-gallery { display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 14px; margin: 0 0 42px; }
+    .menu-gallery figure { margin: 0; height: clamp(150px, 22vw, 270px); overflow: hidden; background: #d7c8b5; }
+    .menu-gallery img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .7s ease; }
+    .menu-gallery figure:hover img { transform: scale(1.05); }
+    .menu-heading { display: flex; justify-content: space-between; gap: 40px; align-items: end; margin-bottom: 48px; }
+    .menu-heading p { max-width: 320px; color: #766d64; font-size: 12px; line-height: 1.9; margin: 0 0 5px; }
+    .menu-tabs { display: flex; flex-wrap: wrap; gap: 8px; border-bottom: 1px solid #d9d0c3; margin-bottom: 28px; }
+    .menu-tab { border: 0; background: transparent; color: #82776c; padding: 13px 18px 15px; cursor: pointer; font-size: 9px; letter-spacing: .15em; text-transform: uppercase; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    .menu-tab[aria-selected="true"] { color: var(--burgundy); border-color: var(--gold); }
+    .dish-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 60px; }
+    .dish { padding: 22px 0; border-bottom: 1px solid #e1d9ce; display: grid; grid-template-columns: 1fr auto; gap: 12px; }
+    .dish h3 { margin: 0 0 7px; font: 500 25px var(--serif); color: var(--charcoal); }
+    .dish p { margin: 0; color: #81766b; font-size: 11px; line-height: 1.7; }
+    .dish .price { color: var(--burgundy); font: 500 19px var(--serif); white-space: nowrap; }
+    .editorial-section { background: #e9e1d5; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 8vw, 120px); align-items: center; }
+    .editorial-image { min-height: 560px; position: relative; overflow: hidden; background: #39251c; }
+    .editorial-image img { width: 100%; height: 100%; min-height: 560px; object-fit: cover; display: block; filter: saturate(.75); }
+    .editorial-image::after { content: ""; position: absolute; inset: 18px; border: 1px solid rgba(247,243,235,.45); pointer-events: none; }
+    .editorial-copy p { max-width: 430px; color: #74695f; font-size: 12px; line-height: 2; }
+    .text-link { display: inline-block; margin-top: 24px; padding-bottom: 8px; border-bottom: 1px solid var(--gold); color: var(--burgundy); font-size: 9px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+    .cellar-section { background: var(--charcoal); color: var(--cream); display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 8vw, 120px); align-items: center; }
+    .cellar-section .section-title { color: var(--cream); }
+    .cellar-section p { color: rgba(247,243,235,.66); max-width: 430px; font-size: 12px; line-height: 2; }
+    .cellar-image { min-height: 470px; background: url("https://www.winedering.com/uploads/travels/1082/big/93a9937.jpg") center/cover; position: relative; }
+    .cellar-image::after { content: ""; position: absolute; inset: 16px; border: 1px solid rgba(197,160,89,.55); }
+    .reservation-strip { background: var(--burgundy); color: var(--cream); padding: 46px clamp(24px, 9vw, 140px); display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+    .reservation-strip h2 { margin: 0; font: 400 clamp(30px, 4vw, 48px) var(--serif); }
+    .reservation-strip p { margin: 8px 0 0; color: rgba(247,243,235,.68); font-size: 10px; letter-spacing: .08em; }
+    .reservation-strip .primary-cta { margin: 0; flex-shrink: 0; }
+    footer { background: #151210; color: var(--cream); padding: 65px clamp(24px, 9vw, 140px) 28px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 35px; padding-bottom: 55px; }
+    .footer-brand { font: 400 34px var(--serif); }
+    footer h4 { margin: 0 0 18px; color: var(--gold); font-size: 9px; letter-spacing: .2em; text-transform: uppercase; }
+    footer p, footer a { color: rgba(247,243,235,.65); font-size: 11px; line-height: 2; }
+    footer a:hover { color: var(--gold); }
+    .copyright { border-top: 1px solid rgba(247,243,235,.13); padding-top: 20px; color: rgba(247,243,235,.38); font-size: 9px; letter-spacing: .1em; display: flex; justify-content: space-between; }
+
+    @media (max-width: 760px) {
+      .intro-stage { min-height: 680px; }
+      .site-header { padding: 22px 22px; }
+      .brand { font-size: 23px; }
+      .nav { gap: 13px; }
+      .nav a:not(.nav-reserve) { display: none; }
+      .nav .nav-reserve { padding: 11px 12px; font-size: 8px; }
+      .hero-copy { left: 25px; right: 25px; top: 49%; }
+      .hero-copy h1 { font-size: clamp(62px, 17vw, 92px); }
+      .hero-copy p { max-width: 290px; }
+      .door-frame { width: 58vw; top: 21%; }
+      .doorway-reveal .interior-copy { background-size: 290% auto; background-position: center 42%; }
+      .door-leaf { width: 28vw; top: 22%; }
+      .door-leaf.left { left: 22%; } .door-leaf.right { right: 22%; }
+      .intro-kicker { top: 12%; font-size: 8px; letter-spacing: .2em; }
+      .menu-heading { display: block; }
+      .menu-gallery { grid-template-columns: 1fr 1fr; gap: 9px; }
+      .menu-gallery figure:first-child { grid-column: 1 / -1; height: 210px; }
+      .menu-gallery figure { height: 145px; }
+      .menu-heading p { margin-top: 20px; }
+      .dish-list { grid-template-columns: 1fr; }
+      .editorial-section, .cellar-section { grid-template-columns: 1fr; }
+      .editorial-image, .editorial-image img { min-height: 390px; }
+      .cellar-image { min-height: 350px; }
+      .reservation-strip { display: block; }
+      .reservation-strip .primary-cta { margin-top: 25px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .copyright { display: block; line-height: 2; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="intro-stage" id="home" aria-label="Welcome to Casa Bellavita">
+      <div class="scene">
+        <div class="interior" aria-hidden="true"></div>
+        <div class="doorway-reveal" aria-hidden="true"><div class="interior-copy"></div></div>
+        <div class="exterior" aria-hidden="true"></div>
+        <div class="door-frame" aria-hidden="true"></div>
+        <div class="door-leaf left" aria-hidden="true"></div>
+        <div class="door-leaf right" aria-hidden="true"></div>
+        <div class="vignette" aria-hidden="true"></div>
+        <div class="intro-grain" aria-hidden="true"></div>
+      </div>
+
+      <div class="intro-kicker">A little piece of Italy, in the heart of the city</div>
+      <header class="site-header">
+        <a class="brand" href="#home">Casa Bellavita<small> cucina · vino · famiglia</small></a>
+        <nav class="nav" aria-label="Main navigation">
+          <a href="#menu">Menu</a><a href="#private-dining">Private Dining</a><a href="#about">About</a>
+          <a class="nav-reserve" href="#reserve">Reserve a Table</a>
+        </nav>
+      </header>
+      <div class="hero-copy">
+        <div class="eyebrow">Benvenuti · Est. 1987</div>
+        <h1>Come in.<br /><em>Stay awhile.</em></h1>
+        <p>For evenings that unfold slowly. Handmade pasta, beautiful Italian wines, and the pleasure of gathering around the table.</p>
+        <a class="primary-cta" href="#reserve">Reserve your table <span>→</span></a>
+      </div>
+      <div class="hero-bottom">
+        <p>Italian hospitality, served with heart</p>
+        <div class="scroll-mark">Discover Casa Bellavita <i></i></div>
+      </div>
+      <div class="intro-hint">Entering Casa Bellavita</div>
+    </section>
+
+    <section class="section menu-section" id="menu">
+      <div class="menu-heading">
+        <div><div class="section-kicker">From our kitchen</div><h2 class="section-title">A taste of<br /><i>la dolce vita.</i></h2></div>
+        <p>Seasonal ingredients, time-honoured recipes and a little creative spirit. Our menu changes with the market and the mood of the season.</p>
+      </div>
+      <div class="menu-gallery" aria-label="A glimpse of the menu">
+        <figure><img src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=1400&q=85" alt="Fresh handmade Italian pasta with herbs" loading="lazy" /></figure>
+        <figure><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85" alt="Fresh seasonal Italian ingredients" loading="lazy" /></figure>
+        <figure><img src="https://images.unsplash.com/photo-1551183053-bf91a1d81141?auto=format&fit=crop&w=1000&q=85" alt="A beautifully plated pasta dish" loading="lazy" /></figure>
+      </div>
+      <div class="menu-tabs" role="tablist" aria-label="Menu categories">
+        <button class="menu-tab" role="tab" aria-selected="true" data-category="antipasti">Antipasti</button>
+        <button class="menu-tab" role="tab" aria-selected="false" data-category="primi">Primi Piatti</button>
+        <button class="menu-tab" role="tab" aria-selected="false" data-category="secondi">Secondi Piatti</button>
+        <button class="menu-tab" role="tab" aria-selected="false" data-category="dolci">Dolci</button>
+      </div>
+      <div class="dish-list" id="dish-list" aria-live="polite"></div>
+    </section>
+
+    <section class="section editorial-section" id="about">
+      <div class="editorial-image">
+        <!-- REPLACE with your own dining-room image: assets/dining-room-detail.jpg -->
+        <img src="https://avoroyale.com/assets/blog-restaurant-dining-BmGCw9lS.jpg" alt="Warmly lit restaurant dining room set for dinner" loading="lazy" />
+      </div>
+      <div class="editorial-copy">
+        <div class="section-kicker">The Casa feeling</div>
+        <h2 class="section-title">A table is<br />never just a table.</h2>
+        <p>It is where stories are shared, glasses are raised, and one more plate is always welcome. At Casa Bellavita, we bring the warmth of an Italian family table to every evening.</p>
+        <a class="text-link" href="#private-dining">Discover our spaces</a>
+      </div>
+    </section>
+
+    <section class="section cellar-section" id="private-dining">
+      <div>
+        <div class="section-kicker">Private dining & our cellar</div>
+        <h2 class="section-title">An evening<br /><i>to remember.</i></h2>
+        <p>From intimate celebrations to long-table gatherings, our private dining room offers a more personal way to experience Casa Bellavita. Ask our team to pair your menu with something special from the cellar.</p>
+        <a class="text-link" style="color:var(--gold)" href="#reserve">Enquire about private dining</a>
+      </div>
+      <div class="cellar-image" role="img" aria-label="Rows of wine bottles in a warmly lit cellar"></div>
+    </section>
+
+    <section class="reservation-strip" id="reserve">
+      <div><h2>Your table is waiting.</h2><p>For an intimate dinner, a celebration, or simply because it is Tuesday.</p></div>
+      <!-- Replace the # link with your booking provider URL or reservation form. -->
+      <a class="primary-cta" href="mailto: reservations@casabellavita.example?subject=Table%20Reservation">Book a table <span>→</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div><div class="footer-brand">Casa Bellavita</div><p>Cucina · Vino · Famiglia<br />A little piece of Italy, close to home.</p></div>
+      <div><h4>Find us</h4><p>18 Via della Rosa<br />Your City, Country<br /><a href="#reserve">Get directions</a></p></div>
+      <div><h4>Opening hours</h4><p>Tuesday – Thursday · 17:00–22:00<br />Friday – Saturday · 17:00–23:00<br />Sunday · 12:00–20:00<br />Monday · Closed</p></div>
+      <div><h4>Say hello</h4><p><a href="tel:+390000000000">+39 000 000 0000</a><br /><a href="mailto:ciao@casabellavita.example">ciao@casabellavita.example</a><br /><a href="#reserve">Reservations</a></p></div>
+    </div>
+    <div class="copyright"><span>© <span id="year"></span> Casa Bellavita. All rights reserved.</span><span>Made for evenings worth remembering.</span></div>
+  </footer>
+
+  <script>
+    // Menu data is intentionally centralised so you can edit dishes and prices in one place.
+    const menu = {
+      antipasti: [
+        { name: "Burrata e pomodori", description: "Creamy burrata, heirloom tomatoes, basil oil, grilled sourdough", price: "€16" },
+        { name: "Carpaccio di manzo", description: "Beef tenderloin, capers, aged Parmigiano, lemon dressing", price: "€18" },
+        { name: "Polpo alla griglia", description: "Charred octopus, smoked potato, parsley and chilli", price: "€19" },
+        { name: "Arancini al tartufo", description: "Crisp risotto croquettes, black truffle, pecorino fonduta", price: "€15" }
+      ],
+      primi: [
+        { name: "Tagliatelle al ragù", description: "Hand-cut ribbons, slow-braised beef and pork ragù", price: "€24" },
+        { name: "Ravioli di ricotta", description: "Ricotta and lemon, brown butter, sage, toasted hazelnut", price: "€23" },
+        { name: "Risotto ai funghi", description: "Carnaroli rice, wild mushrooms, thyme, aged Parmesan", price: "€25" },
+        { name: "Spaghetti alle vongole", description: "Clams, garlic, white wine, parsley and a touch of chilli", price: "€26" }
+      ],
+      secondi: [
+        { name: "Branzino al forno", description: "Oven-roasted sea bass, fennel, caper and citrus salad", price: "€32" },
+        { name: "Pollo alla Milanese", description: "Golden-crusted chicken, rocket, shaved Parmigiano", price: "€29" },
+        { name: "Costata di manzo", description: "Grilled rib-eye, rosemary potatoes, red wine jus", price: "€39" },
+        { name: "Melanzane alla Parmigiana", description: "Baked aubergine, tomato, basil and mozzarella", price: "€25" }
+      ],
+      dolci: [
+        { name: "Tiramisù della casa", description: "Espresso-soaked savoiardi, mascarpone, dark cocoa", price: "€12" },
+        { name: "Panna cotta", description: "Vanilla bean cream, seasonal berries, crisp almond", price: "€11" },
+        { name: "Torta al cioccolato", description: "Warm chocolate and hazelnut cake, crème fraîche", price: "€13" },
+        { name: "Affogato", description: "Vanilla gelato, a shot of freshly pulled espresso", price: "€9" }
+      ]
+    };
+
+    const dishList = document.getElementById('dish-list');
+    const tabs = [...document.querySelectorAll('.menu-tab')];
+    function renderMenu(category) {
+      dishList.innerHTML = menu[category].map(dish => `
+        <article class="dish">
+          <div><h3>${dish.name}</h3><p>${dish.description}</p></div>
+          <div class="price">${dish.price}</div>
+        </article>`).join('');
+      tabs.forEach(tab => tab.setAttribute('aria-selected', String(tab.dataset.category === category)));
+    }
+    tabs.forEach(tab => tab.addEventListener('click', () => renderMenu(tab.dataset.category)));
+    renderMenu('antipasti');
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Autoplay entrance: exterior scene moves toward the doorway, aperture expands,
+    // doors swing wider, vignette clears, then the interior navigation and copy appear.
+    // If the visitor requests reduced motion, show the finished interior immediately.
+    window.addEventListener('load', () => {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const exterior = document.querySelector('.exterior');
+      const reveal = document.querySelector('.doorway-reveal');
+      const frame = document.querySelector('.door-frame');
+      const doors = document.querySelectorAll('.door-leaf');
+      const vignette = document.querySelector('.vignette');
+      const hint = document.querySelector('.intro-hint');
+      const header = document.querySelector('.site-header');
+      const hero = document.querySelector('.hero-copy');
+      const bottom = document.querySelector('.hero-bottom');
+
+      if (reduceMotion || !window.gsap) {
+        exterior.style.opacity = '0';
+        reveal.style.clipPath = 'polygon(0 0,100% 0,100% 100%,0 100%)';
+        frame.style.opacity = '0';
+        doors.forEach(door => door.style.opacity = '0');
+        vignette.style.opacity = '0.2';
+        hint.style.display = 'none';
+        header.style.opacity = hero.style.opacity = bottom.style.opacity = '1';
+        return;
+      }
+
+      gsap.registerPlugin(ScrollTrigger);
+      const entrance = gsap.timeline({ defaults: { ease: 'power3.inOut' } });
+      entrance
+        .fromTo(exterior, { scale: 1, y: 0 }, { scale: 1.62, y: '-5%', duration: 3.15, ease: 'power3.in' }, 0)
+        .fromTo(reveal, { clipPath: 'polygon(39% 20%,61% 20%,65% 100%,35% 100%)', scale: 1.04 }, {
+          clipPath: 'polygon(-8% -8%,108% -8%,108% 108%,-8% 108%)', scale: 1.24, duration: 3.45, ease: 'power4.inOut'
+        }, .45)
+        
+        .to(frame, { opacity: 0, duration: 1.1 }, 1.7)
+        .to(exterior, { opacity: 0, duration: 1.25 }, 2.1)
+        .to(vignette, { opacity: .12, duration: 1.8 }, 1.8)
+        .to(hint, { opacity: 0, duration: .45 }, 2.15)
+        .to(header, { opacity: 1, duration: 1.1, y: 0, ease: 'power2.out' }, 2.9)
+        .fromTo(hero, { opacity: 0, y: '+=28' }, { opacity: 1, y: '-=28', duration: 1.35, ease: 'power2.out' }, 3.15)
+        .to(bottom, { opacity: 1, duration: .9 }, 3.7);
+
+      // Optional future section animation hook. ScrollTrigger is loaded and registered,
+      // but the entrance is deliberately NOT scroll-triggered.
+      gsap.utils.toArray('.section-title').forEach(title => {
+        gsap.from(title, { opacity: 0, y: 24, duration: .9, ease: 'power2.out',
+          scrollTrigger: { trigger: title, start: 'top 88%', once: true }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
