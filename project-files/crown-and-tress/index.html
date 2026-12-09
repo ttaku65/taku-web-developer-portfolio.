@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#faf9f7">
+<meta name="description" content="Crown and Tress — luxury human hair wigs. Beauty. Strength. Her Crown.">
+<title>Crown and Tress | The Wig Boutique</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Italiana&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+:root{--ivory:#faf9f7;--paper:#f2efeb;--blush:#e8b4b8;--rose:#d89a9e;--espresso:#141111;--muted:#77706d;--line:#ded5d0;--serif:'Italiana','Playfair Display',serif;--sans:'DM Sans',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ivory);color:var(--espresso);font-family:var(--sans);font-size:14px}body.lock{overflow:hidden}a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}.announcement{background:var(--espresso);color:#fff;text-align:center;padding:9px 12px;font-size:10px;letter-spacing:2px;text-transform:uppercase}.nav{height:76px;padding:0 5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(250,249,247,.96);position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}.brand{display:flex;align-items:center;gap:10px}.brand-logo{width:43px;height:43px;object-fit:contain;border-radius:50%}.brand-name{font-family:var(--serif);font-size:20px;letter-spacing:2px;line-height:1}.brand-name small{display:block;text-align:center;font:8px var(--sans);letter-spacing:3px;margin-top:4px}.navlinks{display:flex;gap:30px;font-size:10px;text-transform:uppercase;letter-spacing:1.5px}.navlinks a:hover{color:#b87980}.bag-btn{border:0;background:none;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;display:flex;gap:9px;align-items:center}.bag-count{background:var(--blush);border-radius:50%;width:22px;height:22px;display:grid;place-items:center;font-size:10px}
+.intro{position:fixed;inset:0;background:var(--ivory);z-index:100;display:grid;place-items:center;text-align:center;transition:opacity .9s ease,visibility .9s ease}.intro.hide{opacity:0;visibility:hidden}.intro-inner{padding:30px}.intro-logo{width:min(230px,55vw);height:auto;aspect-ratio:1;object-fit:contain;border-radius:50%;margin:0 auto 24px;display:block;box-shadow:0 12px 40px rgba(20,17,17,.12)}.intro h1{font:clamp(38px,7vw,76px) var(--serif);letter-spacing:5px;margin:0}.intro-script{font:italic clamp(25px,4vw,42px) var(--serif);color:var(--rose);margin:-1px 0 15px}.intro p{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin:0 0 38px}.enter{background:var(--espresso);color:#fff;border:1px solid var(--espresso);padding:16px 35px;text-transform:uppercase;letter-spacing:2px;font-size:10px;transition:.3s}.enter:hover{background:var(--rose);border-color:var(--rose);color:var(--espresso)}
+.hero{position:relative;background:#211b1b;color:white;min-height:580px}.hero-grid{display:grid;grid-template-columns:repeat(3,1fr);height:min(75vw,760px);min-height:520px;max-height:760px;overflow:hidden}.hero-video{height:100%;width:100%;object-fit:cover;display:block;filter:brightness(.78)}.hero-panel{position:relative;overflow:hidden;border-right:1px solid rgba(255,255,255,.15)}.hero-panel:last-child{border:0}.hero-copy{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:25px;pointer-events:none;background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.26))}.hero-kicker{font-size:9px;letter-spacing:4px;text-transform:uppercase;margin-bottom:18px}.hero h2{font:clamp(35px,5.4vw,76px)/.98 var(--serif);font-weight:400;letter-spacing:1px;margin:0;max-width:750px}.hero h2 em{color:#f0c4c7;font-weight:400}.hero-actions{display:flex;gap:18px;align-items:center;margin-top:30px;pointer-events:auto;flex-wrap:wrap;justify-content:center}.hero-primary{padding:15px 24px;background:var(--blush);color:var(--espresso);font-size:9px;letter-spacing:1.8px;text-transform:uppercase}.hero-secondary{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid #fff;padding-bottom:5px}.scroll-note{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:8px;letter-spacing:3px;text-transform:uppercase;display:flex;align-items:center;gap:12px}.scroll-note:before,.scroll-note:after{content:"";width:35px;height:1px;background:rgba(255,255,255,.7)}
+.section{padding:100px 7vw}.eyebrow{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:#a47779}.editorial{text-align:center;max-width:850px;margin:auto}.editorial h2{font:clamp(34px,5vw,58px)/1.1 var(--serif);font-weight:400;margin:16px 0 20px}.editorial h2 em{color:var(--rose)}.editorial p{max-width:650px;margin:auto;color:var(--muted);line-height:1.9;font-size:13px}.pillars{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:60px}.pillar{padding:34px 25px;text-align:center;border-right:1px solid var(--line)}.pillar:last-child{border:0}.pillar-no{font:italic 22px var(--serif);color:var(--rose)}.pillar h3{font:21px var(--serif);font-weight:400;margin:12px 0 8px}.pillar p{font-size:11px;color:var(--muted);line-height:1.7;margin:0}
+.shop-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:32px;gap:20px}.shop-head h2{font:clamp(35px,5vw,56px) var(--serif);font-weight:400;margin:8px 0 0}.shop-head p{font-size:11px;color:var(--muted);max-width:300px;line-height:1.7}.filters{display:flex;gap:8px;margin-bottom:25px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:transparent;padding:10px 16px;font-size:9px;letter-spacing:1px;text-transform:uppercase}.filter.active,.filter:hover{background:var(--espresso);color:white;border-color:var(--espresso)}.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.product{min-width:0}.product-image{height:370px;background:var(--paper);position:relative;overflow:hidden}.product-image img{width:100%;height:100%;object-fit:cover;transition:transform .7s}.product:hover .product-image img{transform:scale(1.04)}.status{position:absolute;top:13px;left:13px;background:var(--ivory);padding:8px 10px;font-size:8px;letter-spacing:1.3px}.product-info{padding:16px 2px}.product-top{display:flex;justify-content:space-between;gap:10px;align-items:start}.product h3{font:24px var(--serif);font-weight:400;margin:0 0 5px}.product-meta{font-size:10px;color:var(--muted);line-height:1.7}.price{font-size:13px;white-space:nowrap}.installment{font-size:9px;color:#987174;margin:10px 0 13px}.selectors{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.selectors select{width:100%;border:1px solid var(--line);background:transparent;padding:10px 7px;font-size:10px;color:var(--espresso)}.add{width:100%;padding:13px;background:var(--espresso);color:white;border:1px solid var(--espresso);font-size:9px;text-transform:uppercase;letter-spacing:1.5px}.add:hover{background:var(--rose);border-color:var(--rose);color:var(--espresso)}
+.preorder{background:#211b1b;color:white;display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}.preorder h2{font:clamp(40px,5vw,64px)/1.04 var(--serif);font-weight:400;margin:15px 0}.preorder h2 em{color:var(--blush)}.preorder-copy p{color:#c9bfbb;line-height:1.9;font-size:12px;max-width:440px}.preorder-list{margin-top:30px;display:grid;gap:13px;color:#e5d9d5;font-size:11px}.preorder-list span:before{content:"✦";color:var(--blush);margin-right:12px}.form-card{background:var(--ivory);color:var(--espresso);padding:34px}.form-card h3{font:29px var(--serif);font-weight:400;margin:0 0 6px}.form-card>p{font-size:10px;color:var(--muted);margin:0 0 22px}.field{display:grid;gap:7px;margin-bottom:14px}.field label{font-size:9px;text-transform:uppercase;letter-spacing:1.3px}.field input,.field select,.field textarea{border:1px solid var(--line);padding:12px;background:transparent;outline:none;width:100%;font-size:11px}.field textarea{min-height:90px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--rose)}.file-note{font-size:9px;color:var(--muted);margin-top:5px}.submit{width:100%;border:0;background:var(--rose);padding:15px;text-transform:uppercase;letter-spacing:1.5px;font-size:9px}.form-links{display:flex;gap:15px;margin-top:15px;flex-wrap:wrap}.form-links a{font-size:9px;text-decoration:underline;text-underline-offset:4px}
+.policy{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}.policy h3{font:23px var(--serif);font-weight:400}.policy p{font-size:11px;line-height:1.8;color:var(--muted)}footer{background:var(--espresso);color:white;padding:45px 7vw;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}.footer-tag{font:italic 18px var(--serif);color:var(--blush)}footer small{font-size:9px;letter-spacing:1px;color:#b8aeaa}
+.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:50;opacity:0;visibility:hidden;transition:.3s}.drawer-backdrop.open{opacity:1;visibility:visible}.drawer{position:fixed;right:0;top:0;height:100dvh;width:min(440px,100%);background:var(--ivory);z-index:51;transform:translateX(105%);transition:transform .4s ease;padding:28px;display:flex;flex-direction:column}.drawer.open{transform:translateX(0)}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.drawer-head h2{font:30px var(--serif);font-weight:400;margin:0}.close{background:none;border:0;font-size:25px}.cart-items{overflow:auto;flex:1;padding:20px 0}.cart-item{display:grid;grid-template-columns:74px 1fr auto;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}.cart-item img{width:74px;height:92px;object-fit:cover}.cart-item h4{font:18px var(--serif);font-weight:400;margin:0 0 5px}.cart-item p{font-size:9px;color:var(--muted);margin:3px 0}.remove{background:none;border:0;text-decoration:underline;font-size:9px;padding:0;margin-top:8px}.cart-bottom{border-top:1px solid var(--line);padding-top:18px}.shipping-note{font-size:10px;color:#88706f;margin-bottom:12px}.total-row{display:flex;justify-content:space-between;font-size:13px;margin:10px 0}.payment-choice{display:flex;gap:15px;font-size:10px;margin:15px 0}.checkout{width:100%;padding:16px;background:var(--espresso);color:white;border:0;text-transform:uppercase;letter-spacing:1.5px;font-size:10px}.empty{text-align:center;color:var(--muted);padding:50px 0;font:22px var(--serif)}.toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:var(--espresso);color:white;padding:13px 20px;font-size:10px;letter-spacing:1px;z-index:80;opacity:0;transition:.3s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.navlinks{gap:14px}.products{grid-template-columns:repeat(2,1fr)}.product-image{height:340px}.section{padding:75px 5vw}.preorder{gap:35px}.hero-grid{height:650px;min-height:0}.hero h2{font-size:clamp(34px,6vw,58px)}}
+@media(max-width:620px){.nav{height:65px;padding:0 17px}.brand-name{font-size:16px}.navlinks{display:none}.bag-btn{font-size:9px}.hero-grid{height:660px;grid-template-columns:repeat(3,75vw);overflow-x:auto;scroll-snap-type:x mandatory}.hero-panel{scroll-snap-align:center}.hero-video{object-position:center}.hero-copy{justify-content:flex-end;padding-bottom:85px}.hero h2{font-size:45px}.hero-actions{margin-top:20px}.pillars{grid-template-columns:1fr}.pillar{border-right:0;border-bottom:1px solid var(--line);padding:25px}.pillar:last-child{border:0}.section{padding:65px 20px}.shop-head{display:block}.shop-head p{margin-top:10px}.products{gap:20px 12px}.product-image{height:245px}.product h3{font-size:20px}.product-top{display:block}.price{display:block;margin-top:7px}.selectors{grid-template-columns:1fr}.preorder{grid-template-columns:1fr;padding:70px 20px}.form-card{padding:24px 18px}.policy{grid-template-columns:1fr;gap:10px}footer{padding:35px 20px}.intro h1{letter-spacing:2px}.intro p{letter-spacing:2px}}
+</style>
+</head>
+<body class="lock">
+<!-- WELCOME / ENTRANCE OVERLAY -->
+<div class="intro" id="intro">
+  <div class="intro-inner">
+    <img class="intro-logo" src="assets/crown-and-tress-logo.png" alt="Crown and Tress official logo">
+    <h1>CROWN AND TRESS</h1>
+    <div class="intro-script">Beauty. Strength. Her Crown.</div>
+    <p>The art of wearing your crown</p>
+    <button class="enter" id="enterBtn">Enter Boutique</button>
+  </div>
+</div>
+
+<div class="announcement">Free shipping around Poland &nbsp;•&nbsp; Pay in up to 3 installments</div>
+<header class="nav">
+  <a class="brand" href="#home" aria-label="Crown and Tress home">
+    <!-- Replace this inline SVG with your official logo image/SVG if desired -->
+    <img class="brand-logo" src="assets/crown-and-tress-logo.png" alt="Crown and Tress logo">
+    <span class="brand-name">CROWN AND TRESS<small>BEAUTY. STRENGTH. HER CROWN.</small></span>
+  </a>
+  <nav class="navlinks"><a href="#collections">Collections</a><a href="#ready">Ready to Ship</a><a href="#preorder">Custom Preorder</a><a href="#policies">Policies</a></nav>
+  <button class="bag-btn" id="openBag">Shopping Bag <span class="bag-count" id="bagCount">0</span></button>
+</header>
+
+<main id="home">
+<section class="hero">
+  <div class="hero-grid">
+    <!-- Replace the three src URLs with your own MP4 files when updating the videos. -->
+    <div class="hero-panel"><video class="hero-video" autoplay muted loop playsinline poster="assets/poster-bob.jpg"><source src="assets/hero-bob.mp4" type="video/mp4"></video></div>
+    <div class="hero-panel"><video class="hero-video" autoplay muted loop playsinline poster="assets/poster-straight.jpg"><source src="assets/hero-silk-straight.mp4" type="video/mp4"></video></div>
+    <div class="hero-panel"><video class="hero-video" autoplay muted loop playsinline poster="assets/poster-deep-curly.jpg"><source src="assets/hero-deep-curly.mp4" type="video/mp4"></video></div>
+  </div>
+  <div class="hero-copy">
+    <div class="hero-kicker">The Crown and Tress Collection</div>
+    <h2>Your crown.<br><em>Your signature.</em></h2>
+    <div class="hero-actions"><a class="hero-primary" href="#collections">Shop the Collections</a><a class="hero-secondary" href="#preorder">Request a Custom Preorder</a></div>
+  </div>
+  <div class="scroll-note">Discover the collection</div>
+</section>
+
+<section class="section">
+  <div class="editorial">
+    <div class="eyebrow">A crown made for you</div>
+    <h2>Luxury is not just how it looks.<br>It is how <em>you feel.</em></h2>
+    <p>Discover beautifully selected human hair wigs designed to make every day feel like an occasion. From effortless everyday textures to statement-making transformations, your next signature look begins here.</p>
+  </div>
+  <div class="pillars">
+    <article class="pillar"><div class="pillar-no">01</div><h3>Pay in 3 Installments</h3><p>Enjoy flexible split-payment options on your favourite units. Choose your preferred payment arrangement at checkout.</p></article>
+    <article class="pillar"><div class="pillar-no">02</div><h3>Free Shipping in Poland</h3><p>Complimentary delivery throughout Poland on eligible orders. Your crown, delivered to your door.</p></article>
+    <article class="pillar"><div class="pillar-no">03</div><h3>Photo-Match Preorders</h3><p>Have a dream look in mind? Send us an inspiration photo and let us help bring it to life.</p></article>
+  </div>
+</section>
+
+<section class="section" id="collections" style="padding-top:35px">
+  <div class="shop-head" id="ready"><div><div class="eyebrow">The edit / 01</div><h2>Find your crown.</h2></div><p>Curated textures, considered details and timeless silhouettes. Choose a ready-to-ship favourite or reserve your next look.</p></div>
+  <div class="filters"><button class="filter active" data-filter="all">All Wigs</button><button class="filter" data-filter="ready">Ready to Ship</button><button class="filter" data-filter="preorder">Preorder</button></div>
+  <div class="products" id="products"></div>
+</section>
+
+<section class="section preorder" id="preorder">
+  <div class="preorder-copy">
+    <div class="eyebrow" style="color:var(--blush)">Made for your vision</div>
+    <h2>Send us your<br><em>inspo, Doll.</em></h2>
+    <p>Found your dream wig on Pinterest, Instagram or somewhere else? Share the photo with us. Tell us the length, density and lace finish you love, and we will get back to you about a custom preorder.</p>
+    <div class="preorder-list"><span>Choose your length and density</span><span>Tell us your preferred lace finish</span><span>Attach an inspiration photo</span><span>Receive a personal quote before ordering</span></div>
+  </div>
+  <form class="form-card" id="customForm">
+    <h3>Your custom crown</h3><p>Complete the details below to start your enquiry.</p>
+    <div class="field"><label for="customerName">Your name</label><input id="customerName" name="name" required placeholder="Name"></div>
+    <div class="field"><label for="customerContact">Email or WhatsApp number</label><input id="customerContact" name="contact" required placeholder="How can we reach you?"></div>
+    <div class="field"><label for="length">Desired length</label><select id="length" name="length"><option>16 inches</option><option>18 inches</option><option>20 inches</option><option>22 inches</option><option>24 inches</option><option>26 inches</option><option>28 inches</option><option>30 inches</option><option>Other / advise me</option></select></div>
+    <div class="field"><label for="density">Density</label><select id="density" name="density"><option>150%</option><option>180%</option><option>200%</option><option>250%</option><option>Not sure — advise me</option></select></div>
+    <div class="field"><label for="lace">Lace preference</label><select id="lace" name="lace"><option>13x4 Lace Front</option><option>13x6 Lace Front</option><option>HD Lace</option><option>Transparent Lace</option><option>Not sure — advise me</option></select></div>
+    <div class="field"><label for="inspiration">Inspiration photo</label><input id="inspiration" name="photo" type="file" accept="image/*"><div class="file-note">The photo will be attached to your email enquiry if your email app supports attachments. You can also send it directly via Instagram or WhatsApp below.</div></div>
+    <div class="field"><label for="notes">Anything else? (optional)</label><textarea id="notes" name="notes" placeholder="Describe the look you have in mind..."></textarea></div>
+    <button class="submit" type="submit">Prepare my preorder enquiry</button>
+    <div class="form-links"><a href="https://www.instagram.com/crownandtress_/" target="_blank" rel="noopener">Instagram DM</a><a href="https://wa.me/" target="_blank" rel="noopener">WhatsApp us</a></div>
+  </form>
+</section>
+
+<section class="section" id="policies">
+  <div class="eyebrow">The details</div><h2 style="font:44px var(--serif);font-weight:400;margin:12px 0 35px">Shop with confidence.</h2>
+  <div class="policy">
+    <article><h3>Shipping</h3><p>Free shipping around Poland is advertised by Crown and Tress. Confirm delivery timelines and international shipping costs with the boutique before placing an order.</p></article>
+    <article><h3>Installments</h3><p>Three-installment payment is available as advertised. The amounts shown in this demo are previews only; confirm the actual payment schedule and terms directly with the shop.</p></article>
+    <article><h3>Preorders & returns</h3><p>Custom preorder availability, production timelines, deposits and return conditions should be confirmed with Crown and Tress before payment.</p></article>
+  </div>
+</section>
+</main>
+
+<footer><div><div class="brand-name">CROWN AND TRESS</div><div class="footer-tag">Beauty. Strength. Her Crown.</div></div><small>© <span id="year"></span> CROWN AND TRESS · GDANSK, POLAND</small><small><a href="https://www.instagram.com/crownandtress_/" target="_blank" rel="noopener">FOLLOW THE CROWN</a></small></footer>
+
+<div class="drawer-backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag">
+  <div class="drawer-head"><h2>Your shopping bag</h2><button class="close" id="closeBag" aria-label="Close bag">×</button></div>
+  <div class="cart-items" id="cartItems"><div class="empty">Your bag is waiting for a crown.</div></div>
+  <div class="cart-bottom">
+    <div class="shipping-note">Complimentary shipping in Poland applied in this demo.</div>
+    <div class="total-row"><span>Subtotal</span><strong id="subtotal">0 PLN</strong></div>
+    <div class="payment-choice"><label><input type="radio" name="pay" value="full" checked> Pay in full</label><label><input type="radio" name="pay" value="installment"> Preview 3 installments</label></div>
+    <div class="total-row"><span id="paymentLabel">Total</span><strong id="paymentTotal">0 PLN</strong></div>
+    <button class="checkout" id="checkout">Continue to mock checkout</button>
+  </div>
+</aside>
+<div class="toast" id="toast"></div>
+
+<script>
+// EDIT YOUR STORE HERE: names, descriptions, status and prices are sample demo data.
+// Replace each image value with your own product photo URL or local image path.
+// Prices below are placeholders — update them before publishing.
+const products = [
+ {id:1,name:"The Silk Straight",texture:"Silky straight · Natural black",lace:"13×4 lace front",status:"ready",price:950,image:"assets/poster-straight.jpg",lengths:["18","20","22","24","26"]},
+ {id:2,name:"The Body Wave",texture:"Soft body wave · Natural black",lace:"13×6 lace front",status:"preorder",price:1100,image:"assets/poster-straight.jpg",lengths:["18","20","22","24","26","28"]},
+ {id:3,name:"The Deep Curly",texture:"Defined deep curls · Natural black",lace:"HD lace",status:"ready",price:1250,image:"assets/poster-curly.jpg",lengths:["18","20","22","24","26"]},
+ {id:4,name:"The Signature Bob",texture:"Sleek bob · Natural black",lace:"13×4 lace front",status:"preorder",price:790,image:"assets/poster-bob.jpg",lengths:["10","12","14","16"]}
+];
+let cart=[];
+const money=n=>new Intl.NumberFormat("pl-PL",{style:"currency",currency:"PLN",maximumFractionDigits:0}).format(n);
+const productsEl=document.getElementById("products");
+function renderProducts(filter="all"){
+ productsEl.innerHTML="";
+ products.filter(p=>filter==="all"||p.status===filter).forEach(p=>{
+  const card=document.createElement("article");card.className="product";
+  card.innerHTML=`<div class="product-image"><img src="${p.image}" alt="${p.name} wig preview"><span class="status">${p.status==="ready"?"READY TO SHIP":"PREORDER"}</span></div>
+   <div class="product-info"><div class="product-top"><div><h3>${p.name}</h3><div class="product-meta">${p.texture}<br>${p.lace}</div></div><div class="price">${money(p.price)}</div></div>
+   <div class="installment">or 3 payments of ${money(Math.ceil(p.price/3))} · preview only</div>
+   <div class="selectors"><select aria-label="Choose length" class="length">${p.lengths.map(n=>`<option value="${n}">${n} inches</option>`).join("")}</select><select aria-label="Choose lace" class="lace"><option>${p.lace}</option><option>HD lace</option><option>Transparent lace</option></select></div>
+   <button class="add">Add to bag</button></div>`;
+  card.querySelector(".add").addEventListener("click",()=>{const length=card.querySelector(".length").value;const lace=card.querySelector(".lace").value;cart.push({...p,length,lace,key:Date.now()+Math.random()});renderCart();toast(`${p.name} added to your bag`);});
+  productsEl.appendChild(card);
+ });
+}
+document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));btn.classList.add("active");renderProducts(btn.dataset.filter)}));
+function renderCart(){
+ document.getElementById("bagCount").textContent=cart.length;
+ const list=document.getElementById("cartItems");list.innerHTML="";
+ if(!cart.length){list.innerHTML='<div class="empty">Your bag is waiting for a crown.</div>';}
+ cart.forEach(item=>{const el=document.createElement("div");el.className="cart-item";el.innerHTML=`<img src="${item.image}" alt=""><div><h4>${item.name}</h4><p>${item.length} inches · ${item.lace}</p><p>${item.status==="ready"?"Ready to ship":"Preorder"}</p><button class="remove">Remove</button></div><strong>${money(item.price)}</strong>`;el.querySelector(".remove").addEventListener("click",()=>{cart=cart.filter(x=>x.key!==item.key);renderCart()});list.appendChild(el)});
+ const total=cart.reduce((s,p)=>s+p.price,0);document.getElementById("subtotal").textContent=money(total);
+ const installment=document.querySelector('input[name="pay"]:checked').value==="installment";
+ document.getElementById("paymentLabel").textContent=installment?"Each installment (⅓)":"Total";
+ document.getElementById("paymentTotal").textContent=money(installment?Math.ceil(total/3):total)+(installment?" × 3":"");
+}
+document.querySelectorAll('input[name="pay"]').forEach(r=>r.addEventListener("change",renderCart));
+const drawer=document.getElementById("drawer"),backdrop=document.getElementById("backdrop");
+function openDrawer(){drawer.classList.add("open");backdrop.classList.add("open");}
+function closeDrawer(){drawer.classList.remove("open");backdrop.classList.remove("open")}
+document.getElementById("openBag").addEventListener("click",openDrawer);document.getElementById("closeBag").addEventListener("click",closeDrawer);backdrop.addEventListener("click",closeDrawer);
+document.getElementById("checkout").addEventListener("click",()=>{if(!cart.length){toast("Your shopping bag is empty");return;}toast("Demo checkout only — no payment has been taken.");});
+function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2600)}
+document.getElementById("enterBtn").addEventListener("click",()=>{document.getElementById("intro").classList.add("hide");document.body.classList.remove("lock");document.querySelectorAll(".hero-video").forEach(v=>v.play().catch(()=>{}));});
+document.getElementById("year").textContent=new Date().getFullYear();
+document.getElementById("customForm").addEventListener("submit",e=>{
+ e.preventDefault();const f=e.currentTarget;const d=new FormData(f);
+ const message=`Hello Crown and Tress! I would like to enquire about a custom wig preorder.\n\nName: ${d.get("name")}\nContact: ${d.get("contact")}\nLength: ${d.get("length")}\nDensity: ${d.get("density")}\nLace: ${d.get("lace")}\nNotes: ${d.get("notes")||"None"}\n\nI will send my inspiration photo separately.`;
+ // Change this email to the shop's real order/inquiry email before launch.
+ const shopEmail="YOUR-ORDER-EMAIL@example.com";
+ if(shopEmail==="YOUR-ORDER-EMAIL@example.com"){toast("Demo form: connect your business email in the code to receive enquiries.");}
+ else{window.location.href=`mailto:${shopEmail}?subject=${encodeURIComponent("Custom wig preorder enquiry")}&body=${encodeURIComponent(message)}`;}
+});
+renderProducts();renderCart();
+</script>
+</body>
+</html>
